@@ -32,6 +32,7 @@ export const applicationPage = {
       "2.ª opção (opcional)",
       "3.ª opção (opcional)",
       "4.ª opção (opcional)",
+      "5.ª opção (opcional)",
     ],
     motivation: "Carta de motivação",
     linkedinUrl: "LinkedIn (opcional)",

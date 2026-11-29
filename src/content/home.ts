@@ -2,6 +2,7 @@
  * Conteúdo da página inicial (mockup opção 2 — "Engenharia & Processo").
  * Textos copiados do mockup: ainda NÃO são finais (revisão em WEB-15).
  */
+import type { DepartmentKey } from "@/lib/validation/application";
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 export const hero = {
@@ -111,7 +112,8 @@ export const serviceAreas = {
 
 // ─── Departamentos ───────────────────────────────────────────────────────────
 export type Department = {
-  key: string;
+  /** Tem de existir em DEPARTMENT_KEYS (validação da candidatura); o typecheck garante-o. */
+  key: DepartmentKey;
   name: string;
   tag: string;
   title: string;
@@ -230,7 +232,7 @@ export const recruitment = {
     {
       title: "Formulário Online",
       description:
-        "Preenchimento dos teus dados académicos, seleção dos departamentos por ordem de preferência (1.ª a 4.ª opção), CV e Carta de Motivação.",
+        "Preenchimento dos teus dados académicos, seleção dos departamentos por ordem de preferência (1.ª a 5.ª opção), CV e Carta de Motivação.",
     },
     {
       title: "Entrevista Individual",
