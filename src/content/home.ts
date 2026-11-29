@@ -2,6 +2,7 @@
  * Conteúdo da página inicial (mockup opção 2 — "Engenharia & Processo").
  * Textos copiados do mockup: ainda NÃO são finais (revisão em WEB-15).
  */
+import type { DepartmentKey } from "@/lib/validation/application";
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 export const hero = {
@@ -111,7 +112,8 @@ export const serviceAreas = {
 
 // ─── Departamentos ───────────────────────────────────────────────────────────
 export type Department = {
-  key: string;
+  /** Tem de existir em DEPARTMENT_KEYS (validação da candidatura); o typecheck garante-o. */
+  key: DepartmentKey;
   name: string;
   tag: string;
   title: string;
@@ -122,7 +124,11 @@ export type Department = {
 export const departments = {
   id: "departamentos",
   eyebrow: "Estrutura Interna",
-  title: "Os 4 Departamentos da JEFAI",
+  // Sem número no título, para não ser preciso mudá-lo se a estrutura mudar.
+  title: "Os Departamentos da JEFAI",
+  /** Nome acessível da lista de tabs (lido pelos leitores de ecrã). */
+  tablistLabel: "Departamentos da JEFAI",
+  responsibilitiesTitle: "Principais Responsabilidades",
   items: [
     {
       key: "projetos",
@@ -176,6 +182,21 @@ export const departments = {
         "Análise de viabilidade e sustentabilidade da Júnior Iniciativa",
       ],
     },
+    {
+      // Descrição e responsabilidades enviadas pelo coordenador do Departamento Comercial.
+      // A etiqueta (`tag`) foi tirada da descrição dele: confirmar com ele.
+      key: "comercial",
+      name: "Comercial",
+      tag: "Crescimento & Relacionamento Externo",
+      title: "Departamento Comercial",
+      description:
+        "O Departamento Comercial da JEFAI é o motor de crescimento e relacionamento externo da empresa, responsável por conectar as soluções e produtos da marca às necessidades do mercado, garantindo a geração sustentável de receita e a expansão da carteira de clientes.",
+      responsibilities: [
+        "Prospeção e angariação de novos clientes",
+        "Gestão e fidelização da carteira de clientes",
+        "Análise de mercado e planeamento de vendas",
+      ],
+    },
   ] satisfies Department[],
 };
 
@@ -212,7 +233,7 @@ export const recruitment = {
     {
       title: "Formulário Online",
       description:
-        "Preenchimento dos teus dados académicos, seleção dos departamentos por ordem de preferência (1.ª a 4.ª opção), CV e Carta de Motivação.",
+        "Preenchimento dos teus dados académicos, seleção dos departamentos por ordem de preferência (1.ª a 5.ª opção), CV e Carta de Motivação.",
     },
     {
       title: "Entrevista Individual",
