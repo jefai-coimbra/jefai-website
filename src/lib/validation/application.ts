@@ -8,13 +8,7 @@
 import { z } from "zod";
 import { getText } from "@/lib/forms";
 
-export const DEPARTMENT_KEYS = [
-  "projetos",
-  "marketing",
-  "rh",
-  "financeiro",
-  "comercial",
-] as const;
+export const DEPARTMENT_KEYS = ["projetos", "marketing", "rh", "financeiro", "comercial"] as const;
 export type DepartmentKey = (typeof DEPARTMENT_KEYS)[number];
 
 export const DEGREES = ["licenciatura", "mestrado", "mestrado-integrado"] as const;
