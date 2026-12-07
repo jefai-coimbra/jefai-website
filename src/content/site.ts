@@ -13,17 +13,17 @@ export const site = {
   locale: "pt_PT",
 } as const;
 
-export type NavLink = { label: string; href: `#${string}` };
+export type NavLink = { label: string; href: `/#${string}` };
 
 /** Cada href tem de corresponder ao `id` de uma secção em src/app/page.tsx. */
 export const navLinks: NavLink[] = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Como Trabalhamos", href: "#como-trabalhamos" },
-  { label: "Departamentos", href: "#departamentos" },
-  { label: "Recrutamento", href: "#recrutamento" },
+  { label: "Serviços", href: "/#servicos" },
+  { label: "Como Trabalhamos", href: "/#como-trabalhamos" },
+  { label: "Departamentos", href: "/#departamentos" },
+  { label: "Recrutamento", href: "/#recrutamento" },
 ];
 
-export const primaryCta = { label: "Fale Connosco", href: "#contacto" } as const;
+export const primaryCta = { label: "Fale Connosco", href: "/#contacto" } as const;
 
 export const contactInfo = {
   address: ["Rua Larga, Departamento de Física da FCTUC", "3004-516 Coimbra, Portugal"],
